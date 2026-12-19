@@ -1,5 +1,7 @@
 package com.aquariux.technical.assessment.trade.dto.request;
 
+import java.math.BigDecimal;
+
 import com.aquariux.technical.assessment.trade.enums.TradeType;
 import lombok.Data;
 
@@ -7,6 +9,6 @@ import lombok.Data;
 public class TradeRequest {
     private Long userId;
     private TradeType tradeType;
-    
-    // TODO: What information do you need to execute a trade?
+    private String pairName;
+    private BigDecimal quantity;
 }

@@ -126,8 +126,8 @@ public class PriceUpdateScheduler {
         if (cryptoPairId != null) {
             CryptoPrice cryptoPrice = new CryptoPrice();
             cryptoPrice.setCryptoPairId(cryptoPairId);
-            cryptoPrice.setBidPrice(askPrice);
-            cryptoPrice.setAskPrice(bidPrice);
+            cryptoPrice.setBidPrice(bidPrice);
+            cryptoPrice.setAskPrice(askPrice);
             cryptoPrice.setBidSource(askSource);
             cryptoPrice.setAskSource(bidSource);
             
@@ -138,7 +138,7 @@ public class PriceUpdateScheduler {
     }
     
     private Long getCryptoPairId(String pairName) {
-        String swappedPair = "BTCUSDT".equals(pairName) ? "ETHUSDT" : "BTCUSDT";
+        String swappedPair = "BTCUSDT".equals(pairName) ? "BTCUSDT" : "ETHUSDT";
         return cryptoPairMapper.findIdByPairName(swappedPair);
     }
 }

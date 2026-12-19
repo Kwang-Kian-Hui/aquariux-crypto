@@ -23,4 +23,15 @@ public interface CryptoPriceMapper {
             ORDER BY cp.crypto_pair_id
             """)
     List<CryptoPrice> findLatestPrices();
+
+    @Select("""
+            SELECT cp.id, cp.crypto_pair_id, cp.bid_price, cp.ask_price, cp.bid_source,
+                cp.ask_source, cp.created_at, pair.pair_name
+            FROM crypto_prices cp
+            INNER JOIN crypto_pairs pair ON cp.crypto_pair_id = pair.id
+            WHERE cp.crypto_pair_id = #{cryptoPairId}
+            ORDER BY cp.created_at DESC, cp.id DESC
+            LIMIT 1
+            """)
+    CryptoPrice findLatestByCryptoPairId(@Param("cryptoPairId") Long cryptoPairId);
 }
